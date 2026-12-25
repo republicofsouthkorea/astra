@@ -487,11 +487,11 @@ section.scene.from-white{padding-top:210px}section.scene.to-white{padding-bottom
     for(i=0;i<starts.length;i++){if(i<cur)out.push({st:'done',p:100});else if(i>cur)out.push({st:'next',p:0});else{var p=100;if(i<starts.length-1)p=Math.max(2,Math.min(100,(now-starts[i])/(starts[i+1]-starts[i])*100));out.push({st:'cur',p:p});}}return out;}
   (function(){var lis=[].slice.call(document.querySelectorAll('.road>li[data-start]'));if(!lis.length)return;
     var starts=lis.map(function(li){var a=li.getAttribute('data-start').split('-');return new Date(+a[0],a[1]-1,+a[2]).getTime();});
-    var d=new Date(),st=roadState(d.getTime(),starts),L={done:['완료','DONE'],cur:['진행 중','IN PROGRESS'],next:['예정','UPCOMING']},ci=-1;
+    var d=new Date(),st=roadState(d.getTime(),starts),L={done:['기간 종료','ENDED'],cur:['진행 중','IN PROGRESS'],next:['예정','UPCOMING']},ci=-1;
     lis.forEach(function(li,i){li.className=st[i].st;var n=li.querySelector('.now');n.querySelector('.ko').textContent=L[st[i].st][0];n.querySelector('.en').textContent=L[st[i].st][1];li.querySelector('.fill').style.height=st[i].p+'%';if(st[i].st==='cur')ci=i;});
     [].forEach.call(document.querySelectorAll('.road>li.ph'),function(h){var nx=h.nextElementSibling;h.querySelector('.fill').style.height=(nx&&nx.className!=='next')?'100%':'0';});
     var t=document.getElementById('road-today'),z=function(n){return(n<10?'0':'')+n;},ds=d.getFullYear()+'.'+z(d.getMonth()+1)+'.'+z(d.getDate());
-    if(t){var pk=' · 로드맵 시작 전',pe=' · before the roadmap starts';if(ci>=0){var pc=Math.round(st[ci].p),last=ci===lis.length-1;pk=' · '+lis[ci].getAttribute('data-ko')+(last?' 진행 중':' 진행률 '+pc+'%');pe=' · '+lis[ci].getAttribute('data-en')+(last?' in progress':', '+pc+'% elapsed');}
+    if(t){var pk=' · 로드맵 시작 전',pe=' · before the roadmap starts';if(ci>=0){var pc=Math.round(st[ci].p),last=ci===lis.length-1;pk=' · '+lis[ci].getAttribute('data-ko')+(last?' 진행 중':' 기간 경과 '+pc+'%');pe=' · '+lis[ci].getAttribute('data-en')+(last?' in progress':', '+pc+'% elapsed');}
       t.innerHTML='<span class="ko">오늘 '+ds+pk+'</span><span class="en">Today '+ds+pe+'</span>';}
   })();
   (function(){var cards=[].slice.call(document.querySelectorAll('#team-cards>div')),pop=document.getElementById('team-pop'),body=document.getElementById('pop-body'),x=document.getElementById('pop-x'),last=null;
