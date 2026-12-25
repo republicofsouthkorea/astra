@@ -11,6 +11,7 @@
 | `bg-teams.jpg` | 파트 섹션 배경 |
 | `bg-flights.mp4` | 비행 기록 섹션 배경 영상 |
 | `bg-flights.jpg` | 위 영상의 포스터 이미지 |
+| `og-image.png` | 링크를 공유할 때 보이는 미리보기 이미지 |
 | `.nojekyll` | GitHub Pages의 Jekyll 처리를 건너뛰게 하는 빈 파일 |
 
 `index.html`이 상대 경로로 나머지 파일을 불러오므로 파일 이름과 위치를 바꾸지 마세요.
