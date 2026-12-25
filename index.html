@@ -483,50 +483,47 @@ section.scene.from-white{padding-top:210px}section.scene.to-white{padding-bottom
 <style>
 /* 등장 효과. html.fx는 스크립트가 붙이며, "동작 줄이기" 설정이나 구형 브라우저에서는 붙지 않아 내용이 처음부터 보인다 */
 @media screen{
-.fx{--e:cubic-bezier(.16,1,.3,1);--back:cubic-bezier(.34,1.56,.64,1)}
+.fx{--e:cubic-bezier(.16,1,.3,1);}
 .fx .hero,.fx .block:not(.scene){overflow-x:hidden;overflow-x:clip}
 .fx .hero h1,.fx .hero .lead,.fx .hero .cta,.fx .hero .tag{animation:none}
-/* 제목: 글자가 하나씩 일어선다 */
-.fxw{display:inline-block;white-space:nowrap;perspective:500px}.fxc{display:inline-block}
-.fx .fxc{opacity:0;transform:translateY(.7em) rotateX(-80deg);transform-origin:50% 100%;filter:blur(6px);transition:opacity .6s ease var(--d),transform .9s var(--e) var(--d),filter .6s ease var(--d)}
-.fx .on .fxc{opacity:1;transform:none;filter:none}
+/* 제목: 단어가 차례로 살짝 올라온다 */
+.fxw,.fxc{display:inline-block}
+.fx .fxc{opacity:0;transform:translateY(.35em);transition:opacity .6s ease var(--d),transform .8s var(--e) var(--d)}
+.fx .on .fxc{opacity:1;transform:none}
 /* 기본 동작 */
-.fx [data-fx="blur"]{opacity:0;transform:translateY(26px);filter:blur(8px);transition:opacity .9s ease .2s,transform 1s var(--e) .2s,filter .9s ease .2s}
-.fx [data-fx="up"]{opacity:0;transform:translateY(34px) scale(.92);transition:opacity .6s ease var(--d,0s),transform .8s var(--back) var(--d,0s)}
-.fx [data-fx="left"]{opacity:0;transform:translateX(-46px);transition:opacity .8s ease var(--d,0s),transform 1s var(--e) var(--d,0s)}
-.fx [data-fx="right"]{opacity:0;transform:translateX(70px);transition:opacity .8s ease .15s,transform 1.1s var(--e) .15s}
-.fx [data-fx="blur"].on,.fx [data-fx="up"].on,.fx [data-fx="left"].on,.fx [data-fx="right"].on{opacity:1;transform:none;filter:none}
+.fx [data-fx="fade"]{opacity:0;transform:translateY(16px);transition:opacity .7s ease var(--d,.1s),transform .8s var(--e) var(--d,.1s)}
+.fx [data-fx="up"]{opacity:0;transform:translateY(16px);transition:opacity .6s ease var(--d,0s),transform .7s var(--e) var(--d,0s)}
+.fx [data-fx="left"]{opacity:0;transform:translateX(-18px);transition:opacity .8s ease var(--d,0s),transform 1s var(--e) var(--d,0s)}
+
+.fx [data-fx="fade"].on,.fx [data-fx="up"].on,.fx [data-fx="left"].on{opacity:1;transform:none}
 .fx [data-fx="wipe"]{clip-path:inset(-12px 100% -12px -12px);transition:clip-path 1.1s var(--e) var(--d,0s)}
 .fx [data-fx="wipe"].on{clip-path:inset(-12px)}
 /* 비행 궤적 */
 .fx .profile .arc{animation:none;stroke-dashoffset:900;transition:stroke-dashoffset 2.4s cubic-bezier(.4,0,.2,1) .2s}
 .fx .profile.on .arc{stroke-dashoffset:0}
 .fx .profile>text{opacity:0;transition:opacity .7s ease 1.3s}.fx .profile.on>text{opacity:1}
-/* 로드맵: 점이 튀어나오고 양쪽에서 내용이 들어온다 */
-.fx .road>li::before{transform:scale(0);transition:transform .6s var(--back) .1s}.fx .road>li.on::before{transform:none}
+/* 로드맵: 점이 나타나고 내용이 살짝 올라온다 */
+.fx .road>li::before{transform:scale(0);transition:transform .5s var(--e) .1s}.fx .road>li.on::before{transform:none}
 .fx .road>li:not(.on) .fill{height:0!important}
 .fx .road>li>div{opacity:0;transition:opacity .7s ease .15s,transform .9s var(--e) .15s}
-.fx .road>li>div:nth-of-type(1){transform:translateX(-32px)}.fx .road>li>div:nth-of-type(2){transform:translateX(48px);transition-delay:.27s}
+.fx .road>li>div{transform:translateY(14px)}.fx .road>li>div:nth-of-type(2){transition-delay:.22s}
 .fx .road>li.on>div{opacity:1;transform:none}
 .fx .road>li.ph{clip-path:inset(-12px 100% -12px -12px);transition:clip-path 1.1s var(--e)}.fx .road>li.ph.on{clip-path:inset(-12px)}
-/* 파트 카드: 뒤에서 앞으로 펼쳐진다 */
-.fx #team-cards{perspective:1200px;border-color:transparent;transition:border-color .8s ease .5s}.fx #team-cards.on{border-color:var(--ink)}
-.fx #team-cards>div{opacity:0;transform:translateY(80px) rotateX(-50deg);transform-origin:50% 0;transition:opacity .7s ease var(--d),transform 1.2s var(--e) var(--d),background .25s,color .25s}
+/* 파트 카드: 차례로 올라온다 */
+.fx #team-cards{border-color:transparent;transition:border-color .8s ease .5s}.fx #team-cards.on{border-color:var(--ink)}
+.fx #team-cards>div{opacity:0;transform:translateY(22px);transition:opacity .7s ease var(--d),transform .8s var(--e) var(--d),background .25s,color .25s}
 .fx #team-cards.on>div{opacity:1;transform:none}
 /* 운영 원칙: 선이 그어지고 내용이 차례로 */
 .fx .vals li{position:relative;border-top-color:transparent}
-.fx .vals li::before{content:"";position:absolute;left:0;top:-1px;width:100%;height:1px;background:var(--red);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.2s var(--e),background .8s ease 1s}
-.fx .vals li.on::before{transform:none;background:var(--rule)}
-.fx .vals li>*{opacity:0;transform:translateY(24px);transition:opacity .7s ease .2s,transform .9s var(--e) .2s}
+.fx .vals li::before{content:"";position:absolute;left:0;top:-1px;width:100%;height:1px;background:var(--rule);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.1s var(--e)}
+.fx .vals li.on::before{transform:none}
+.fx .vals li>*{opacity:0;transform:translateY(12px);transition:opacity .7s ease .2s,transform .9s var(--e) .2s}
 .fx .vals li>:nth-child(2){transition-delay:.3s}.fx .vals li>:nth-child(3){transition-delay:.42s}
 .fx .vals li.on>*{opacity:1;transform:none}
-/* 모집 상자: 도장처럼 찍히고 숫자가 돌아간다 */
-.fx .recruit{opacity:0;transform:scale(1.12);filter:blur(6px);transition:opacity .4s ease,transform .8s var(--e),filter .5s ease}
-.fx .recruit.on{opacity:1;transform:none;filter:none}.recruit .d{font-variant-numeric:tabular-nums}
-/* 지도: 윤곽선을 그린 뒤 칠하고 핀이 떨어진다 */
+/* 지도: 윤곽선을 그린 뒤 칠하고 핀이 나타난다 */
 .fx .kmap .land{stroke-dasharray:1.01;stroke-dashoffset:1.01;fill-opacity:0;transition:stroke-dashoffset 2.4s ease-in-out,fill-opacity 1s ease 1.6s}
 .fx .kmap.on .land{stroke-dashoffset:0;fill-opacity:1}
-.fx .kmap .pin{opacity:0;transform:translateY(-60px);transition:opacity .2s ease 1.5s,transform .7s var(--back) 1.5s}.fx .kmap.on .pin{opacity:1;transform:none}
+.fx .kmap .pin{opacity:0;transition:opacity .6s ease 1.5s}.fx .kmap.on .pin{opacity:1}
 .fx .kmap .ring{visibility:hidden}.fx .kmap.on .ring{visibility:visible;transition:visibility 0s 2.1s}
 .fx .kmap .lead,.fx .kmap text{opacity:0;transition:opacity .6s ease 2.1s}.fx .kmap.on .lead,.fx .kmap.on text{opacity:1}
 }
@@ -586,19 +583,17 @@ section.scene.from-white{padding-top:210px}section.scene.to-white{padding-bottom
         label.push(c.nodeValue.trim());var f=document.createDocumentFragment();
         c.nodeValue.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(' '));return;}
           var ws=document.createElement('span');ws.className='fxw';ws.setAttribute('aria-hidden','true');
-          Array.from(w).forEach(function(ch){var s=document.createElement('span');s.className='fxc';s.textContent=ch;s.style.setProperty('--d',(n++*0.032).toFixed(3)+'s');ws.appendChild(s);});f.appendChild(ws);});
+          var s=document.createElement('span');s.className='fxc';s.textContent=w;s.style.setProperty('--d',(n++*0.07).toFixed(2)+'s');ws.appendChild(s);f.appendChild(ws);});
         node.replaceChild(f,c);});};walk(h);h.setAttribute('aria-label',label.join(' '));};
-    var scramble=function(el){var end=el.textContent,t0=null;var step=function(t){if(t0===null)t0=t;var p=Math.min(1,(t-t0)/1100),k=Math.floor(p*end.length);
-        el.textContent=p>=1?end:end.split('').map(function(c,i){return i<k||!/\d/.test(c)?c:String(Math.floor(Math.random()*10));}).join('');if(p<1)requestAnimationFrame(step);};requestAnimationFrame(step);};
-    var show=function(el){if(el.classList.contains('on'))return;el.classList.add('on');io.unobserve(el);if(el.classList.contains('recruit'))scramble(el.querySelector('.d'));};
+    var show=function(el){if(el.classList.contains('on'))return;el.classList.add('on');io.unobserve(el);};
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)show(e.target);});},{rootMargin:'0px 0px -8% 0px'});
     var fx=function(sel,kind,gap){all(sel).forEach(function(el){el.setAttribute('data-fx',kind);
         if(gap)el.style.setProperty('--d',([].indexOf.call(el.parentNode.children,el)*gap).toFixed(2)+'s');});};
     all('.hero h1,.block h2').forEach(function(h){split(h);h.setAttribute('data-fx','title');});
-    fx('.hero .tag,.block .wrap>.tag,.today','wipe');fx('.hero .lead,.about>div:first-child,.lognote,.join>div:first-child>p,#sponsor .wrap>p:not(.tag)','blur');
+    fx('.hero .tag,.block .wrap>.tag,.today','wipe');fx('.hero .lead,.about>div:first-child,.lognote,.join>div:first-child>p,#sponsor .wrap>p:not(.tag)','fade');
     fx('.cta .btn','up',.12);fx('.mv>div','left',.18);fx('.hero .profile','plot');fx('.road>li','road');fx('#team-cards','cards');fx('.log .row','wipe',.15);
-    fx('.vals li','val');fx('.recruit','stamp');fx('.kmap','map');fx('.join>.card','right');fx('.steps li','up',.16);
-    all('#team-cards>div').forEach(function(c,i){c.style.setProperty('--d',(i*0.16)+'s');});
+    fx('.vals li','val');fx('.recruit','fade');fx('.kmap','map');fx('.join>.card','fade');fx('.steps li','up',.16);
+    all('#team-cards>div').forEach(function(c,i){c.style.setProperty('--d',(i*0.1).toFixed(1)+'s');});
     all('.kmap .land').forEach(function(p){p.setAttribute('pathLength','1');});
     root.classList.add('fx');
     var targets=all('[data-fx]');targets.forEach(function(el){io.observe(el);});
